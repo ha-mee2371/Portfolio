@@ -60,7 +60,7 @@ const ABOUT = {
   intro: '老人ホームに入った時に、人生を一気見できる場所が欲しいと思ってこのサイトを作成しました。今後は"走馬灯は自分で作るタイプ"を名乗っていきます。ゆるゆる気ままに更新中。思い出したときに覗きに来てね♡',
   profile: [['NAME', 'ha-mee2371'], ['AGE', '20+'], ['MBTI', 'INFJ-T'], ['LOCATION', 'Japan']],
   favorites: [
-    ['LIKE', '一眼レフ（航空自衛隊の訓練飛行や航空祭などを撮影） / USJ / お茶 / 読書'],
+    ['LIKE', '一眼レフ / USJ / お茶 / 読書'],
     ['GAME', 'Gogh / American Truck Simulator / どうぶつの森シリーズ'],
     ['MUSIC', 'Gloria Groove / Aesthetic Perfection etc...'],
     ['CHARACTER', 'シナモロール / くま🐻 etc…']
@@ -371,6 +371,7 @@ function route() {
   const id = currentId();
   const phone = isPhone();
   if (id === current.id && phone === current.phone) return;
+  stopSlideshow(false);
   if (cleanup) { cleanup(); cleanup = null; }
   current = { id, phone };
   markMenu(id);
@@ -451,6 +452,21 @@ ${w.playable ? '<span class="sticky-note">PLAYABLE</span>' : ''}
 </article>`).join('')}</div>`;
 };
 
+/* ---------- 絞り込みボタン（押しても横スクロールの位置はそのまま） ---------- */
+function setupChips(el, names, label, onPick) {
+  el.innerHTML = `<div class="chips" role="group" aria-label="${esc(label)}">${names.map((n, i) => `<button type="button" class="chip${i === 0 ? ' is-active' : ''}" data-name="${esc(n)}" aria-pressed="${i === 0}">${esc(n)}</button>`).join('')}</div><div class="chip-result"></div>`;
+  const chips = [...el.querySelectorAll('.chip')];
+  chips.forEach((b) => b.addEventListener('click', () => {
+    chips.forEach((c) => {
+      const on = c === b;
+      c.classList.toggle('is-active', on);
+      c.setAttribute('aria-pressed', on);
+    });
+    onPick(b.dataset.name);
+  }));
+  return el.querySelector('.chip-result');
+}
+
 /* ---------- STUDY NOTES ---------- */
 RENDER.study = (el) => {
   el.innerHTML = loadingMsg;
@@ -461,18 +477,15 @@ RENDER.study = (el) => {
     try { list = Array.isArray(articles) ? articles : []; } catch (e) { list = []; }
     const cats = STUDY_CATEGORIES.slice();
     list.forEach((a) => { if (a.category && !cats.includes(a.category)) cats.push(a.category); });
-    let filter = 'ALL';
-    const draw = () => {
+    const draw = (filter) => {
       const shown = list.filter((a) => filter === 'ALL' || a.category === filter);
-      el.innerHTML = `<div class="chips" role="group" aria-label="カテゴリで絞り込み">${['ALL', ...cats].map((c) => `<button type="button" class="chip${c === filter ? ' is-active' : ''}" data-cat="${esc(c)}" aria-pressed="${c === filter}">${esc(c)}</button>`).join('')}</div>
-<ul class="note-list">${shown.map((a) => `<li><a class="note-link" href="${esc(a.url)}" target="_blank" rel="noopener">
+      result.innerHTML = `<ul class="note-list">${shown.map((a) => `<li><a class="note-link" href="${esc(a.url)}" target="_blank" rel="noopener">
 <span class="note-cat">${esc(a.category)}</span>
-<span class="note-main"><span class="note-title">${esc(a.title)}</span><span class="note-desc">${esc(a.desc)}</span></span>
-<span class="note-tags">${(a.tags || []).map((t) => '#' + esc(t)).join(' ')}</span>${ARROW_OUT}</a></li>`).join('')}</ul>
+<span class="note-main"><span class="note-title">${esc(a.title)}</span><span class="note-desc">${esc(a.desc)}</span></span>${ARROW_OUT}</a></li>`).join('')}</ul>
 ${shown.length ? '' : '<p class="state-msg">NO NOTES</p>'}`;
-      el.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.cat; draw(); }));
     };
-    draw();
+    const result = setupChips(el, ['ALL', ...cats], 'カテゴリで絞り込み', draw);
+    draw('ALL');
   }).catch(() => { if (alive) el.innerHTML = errorMsg('NOTES'); });
   return () => { alive = false; };
 };
@@ -519,30 +532,28 @@ RENDER.tea = (el) => {
     if (!alive) return;
     const brands = [...new Set(teas.map((t) => t.brand || 'OTHER'))]
       .sort((a, b) => (a === 'OTHER') - (b === 'OTHER') || a.localeCompare(b, 'ja', { sensitivity: 'base' }));
-    let filter = 'ALL';
-    const draw = () => {
+    const draw = (filter) => {
       const shown = teas.filter((t) => filter === 'ALL' || (t.brand || 'OTHER') === filter);
-      el.innerHTML = `<div class="chips" role="group" aria-label="ブランドで絞り込み">${['ALL', ...brands].map((b) => `<button type="button" class="chip${b === filter ? ' is-active' : ''}" data-brand="${esc(b)}" aria-pressed="${b === filter}">${esc(b)}</button>`).join('')}</div>
-<ul class="tea-list">${shown.map((t) => {
+      result.innerHTML = `<ul class="tea-list">${shown.map((t) => {
         const src = hasImage(t.coverUrl) ? fullUrl(DATA.tea.base, t.coverUrl) : '';
         const thumb = src
           ? `<button type="button" class="tea-thumb" data-src="${esc(src)}" aria-label="${esc(t.title)}の写真を拡大"><img src="${esc(src)}" alt="" loading="lazy"></button>`
           : '<span class="tea-thumb no-image">NO IMAGE</span>';
         return `<li class="tea-item">${thumb}<span class="tea-main">
-<span class="tea-line"><span class="tea-title">${esc(t.title)}</span><span class="tea-dots"></span><span class="tea-rank rank-${esc(t.rank)}">${esc(RANKS[t.rank] || '')}</span></span>
+<span class="tea-line"><span class="tea-title">${esc(t.title)}</span><span class="tea-rank rank-${esc(t.rank)}">${esc(RANKS[t.rank] || '')}</span></span>
 ${t.comment ? `<span class="tea-comment">${esc(t.comment)}</span>` : ''}
 </span></li>`;
       }).join('')}</ul>`;
-      el.querySelectorAll('.chip').forEach((b) => b.addEventListener('click', () => { filter = b.dataset.brand; draw(); }));
-      el.querySelectorAll('.tea-thumb[data-src]').forEach((b) => b.addEventListener('click', () => openLightbox([b.dataset.src], 0)));
-      el.querySelectorAll('.tea-thumb img').forEach((img) => img.addEventListener('error', () => {
+      result.querySelectorAll('.tea-thumb[data-src]').forEach((b) => b.addEventListener('click', () => openLightbox([b.dataset.src], 0)));
+      result.querySelectorAll('.tea-thumb img').forEach((img) => img.addEventListener('error', () => {
         const box = document.createElement('span');
         box.className = 'tea-thumb no-image';
         box.textContent = 'NO IMAGE';
         img.parentElement.replaceWith(box);
       }));
     };
-    draw();
+    const result = setupChips(el, ['ALL', ...brands], 'ブランドで絞り込み', draw);
+    draw('ALL');
   }).catch(() => { if (alive) el.innerHTML = errorMsg('TEA LOG'); });
   return () => { alive = false; };
 };
@@ -589,8 +600,12 @@ RENDER.travel = (el) => {
         }
         if (on) li.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
       });
+      const li = el.querySelector(`.spot[data-i="${i}"]`);
       const c = coordsOf(spots[i]);
-      if (fly && c) map.flyTo(c, 14, { duration: 1 });
+      if (!fly || !c || !li || !li.classList.contains('is-open')) return;
+      const here = map.getCenter();
+      const near = map.getZoom() === 14 && map.distance(here, L.latLng(c)) < 30;
+      if (!near) { map.stop(); map.flyTo(c, 14, { duration: 1 }); }
     };
     spots.forEach((s, i) => {
       const c = coordsOf(s);
@@ -747,51 +762,100 @@ ${urls.length > 1 ? `<button type="button" class="overlay-btn overlay-prev" aria
   ov.hidden = false;
   ov.querySelector('.overlay-close').focus();
 }
+/* ---------- スライドショー（写真一覧の枠がそのまま切り替わる） ---------- */
+let slideshow = null;
+const FADE_MS = 300;
+const SLIDE_MS = 4000;
+
+function stopSlideshow(restore = true) {
+  if (!slideshow) return;
+  const s = slideshow;
+  slideshow = null;
+  clearTimeout(s.timer);
+  clearTimeout(s.fadeTimer);
+  document.removeEventListener('keydown', s.onKey, true);
+  s.box.remove();
+  s.body.classList.remove('is-slideshow');
+  s.buttons.forEach((b) => { b.hidden = false; });
+  if (restore) {
+    if (s.phone) window.scrollTo(0, s.scroll);
+    else s.body.scrollTop = s.scroll;
+  }
+}
+
 function openSlideshow() {
-  if (!slideshowSource.length) return;
-  closeOverlay();
+  if (!slideshowSource.length || slideshow) return;
+  const phone = isPhone();
+  const body = phone ? $('#ph-body') : $('#panel-body');
+  const root = phone ? $('#ph-screen') : $('#panel');
   const urls = shuffle(slideshowSource);
-  const ov = $('#overlay');
-  let i = 0;
-  let playing = true;
-  let timer = null;
-  ov.innerHTML = `<span class="overlay-label">SLIDESHOW</span><img class="overlay-img" alt="">
-<button type="button" class="overlay-btn overlay-close" aria-label="閉じる">${ICON_CLOSE}</button>
-<button type="button" class="overlay-btn overlay-prev" aria-label="前の写真">${ICON_PREV}</button>
-<button type="button" class="overlay-btn overlay-next" aria-label="次の写真">${ICON_NEXT}</button>
-<button type="button" class="overlay-btn overlay-pause" aria-label="一時停止">${ICON_PAUSE}</button>`;
-  const img = ov.querySelector('.overlay-img');
-  const pauseBtn = ov.querySelector('.overlay-pause');
+  const scroll = phone ? window.scrollY : body.scrollTop;
+  const box = document.createElement('div');
+  box.className = 'slideshow';
+  box.innerHTML = `<img class="slideshow-img" alt="">
+<span class="slideshow-label">SLIDESHOW</span>
+<button type="button" class="slide-btn slide-close" aria-label="スライドショーを終わる">${ICON_CLOSE}</button>
+<div class="slide-controls">
+<button type="button" class="slide-btn slide-prev" aria-label="前の写真">${ICON_PREV}</button>
+<button type="button" class="slide-btn slide-pause" aria-label="一時停止">${ICON_PAUSE}</button>
+<button type="button" class="slide-btn slide-next" aria-label="次の写真">${ICON_NEXT}</button>
+</div>`;
+  body.classList.add('is-slideshow');
+  body.prepend(box);
+  if (phone) window.scrollTo(0, 0); else body.scrollTop = 0;
+  const buttons = [...root.querySelectorAll('[data-slideshow]')];
+  buttons.forEach((b) => { b.hidden = true; });
+
+  const img = box.querySelector('.slideshow-img');
+  const pauseBtn = box.querySelector('.slide-pause');
+  const s = { box, body, phone, scroll, buttons, i: 0, playing: true, timer: null, fadeTimer: null, onKey: null };
+  slideshow = s;
+
+  const schedule = () => {
+    clearTimeout(s.timer);
+    if (s.playing) s.timer = setTimeout(() => show(s.i + 1), SLIDE_MS);
+  };
   const show = (n) => {
-    i = (n + urls.length) % urls.length;
-    img.classList.add('is-fading');
+    if (slideshow !== s) return;
+    s.i = (n + urls.length) % urls.length;
+    const src = urls[s.i];
+    clearTimeout(s.timer);
+    clearTimeout(s.fadeTimer);
+    img.classList.add('is-hidden');
     const pre = new Image();
-    pre.onload = pre.onerror = () => { img.src = urls[i]; img.classList.remove('is-fading'); };
-    pre.src = urls[i];
-    const nextPre = new Image();
-    nextPre.src = urls[(i + 1) % urls.length];
+    let faded = false;
+    let ready = false;
+    const swap = () => {
+      if (!faded || !ready || slideshow !== s) return;
+      img.src = src;
+      img.classList.remove('is-hidden');
+      new Image().src = urls[(s.i + 1) % urls.length];
+      schedule();
+    };
+    s.fadeTimer = setTimeout(() => { faded = true; swap(); }, FADE_MS);
+    pre.onload = pre.onerror = () => { ready = true; swap(); };
+    pre.src = src;
   };
-  const restart = () => { clearInterval(timer); if (playing) timer = setInterval(() => show(i + 1), 4000); };
-  ov.querySelector('.overlay-close').addEventListener('click', closeOverlay);
-  ov.querySelector('.overlay-prev').addEventListener('click', () => { show(i - 1); restart(); });
-  ov.querySelector('.overlay-next').addEventListener('click', () => { show(i + 1); restart(); });
+
+  box.querySelector('.slide-close').addEventListener('click', () => stopSlideshow());
+  box.querySelector('.slide-prev').addEventListener('click', () => show(s.i - 1));
+  box.querySelector('.slide-next').addEventListener('click', () => show(s.i + 1));
   pauseBtn.addEventListener('click', () => {
-    playing = !playing;
-    pauseBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
-    pauseBtn.setAttribute('aria-label', playing ? '一時停止' : '再生');
-    restart();
+    s.playing = !s.playing;
+    pauseBtn.innerHTML = s.playing ? ICON_PAUSE : ICON_PLAY;
+    pauseBtn.setAttribute('aria-label', s.playing ? '一時停止' : '再生');
+    schedule();
   });
-  ov.onclick = (e) => { if (e.target === ov) closeOverlay(); };
-  const onKey = (e) => {
-    if (e.key === 'ArrowLeft') { show(i - 1); restart(); }
-    if (e.key === 'ArrowRight') { show(i + 1); restart(); }
+  s.onKey = (e) => {
+    if (!$('#overlay').hidden) return;
+    if (e.key === 'ArrowLeft') { e.stopImmediatePropagation(); show(s.i - 1); }
+    if (e.key === 'ArrowRight') { e.stopImmediatePropagation(); show(s.i + 1); }
   };
-  document.addEventListener('keydown', onKey);
-  overlayCleanup = () => { clearInterval(timer); document.removeEventListener('keydown', onKey); };
+  document.addEventListener('keydown', s.onKey, true);
+  img.classList.add('is-hidden');
+  img.onload = () => { img.onload = null; img.classList.remove('is-hidden'); schedule(); };
   img.src = urls[0];
-  restart();
-  ov.hidden = false;
-  ov.querySelector('.overlay-close').focus();
+  box.querySelector('.slide-close').focus({ preventScroll: true });
 }
 
 /* =========================================================
@@ -812,6 +876,7 @@ function init() {
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     if (!$('#overlay').hidden) closeOverlay();
+    else if (slideshow) stopSlideshow();
     else if (current.id) closeSection();
   });
   setInterval(layout, 5 * 60 * 1000);

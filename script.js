@@ -60,7 +60,7 @@ const ABOUT = {
   intro: '老人ホームに入った時に、人生を一気見できる場所が欲しいと思ってこのサイトを作成しました。今後は"走馬灯は自分で作るタイプ"を名乗っていきます。ゆるゆる気ままに更新中。思い出したときに覗きに来てね♡',
   profile: [['NAME', 'ha-mee2371'], ['AGE', '20+'], ['MBTI', 'INFJ-T'], ['LOCATION', 'Japan']],
   favorites: [
-    ['LIKE', '一眼レフ / USJ / お茶 / 読書'],
+    ['LIKE', '一眼レフ（航空自衛隊の訓練飛行や航空祭などを撮影） / USJ / お茶 / 読書'],
     ['GAME', 'Gogh / American Truck Simulator / どうぶつの森シリーズ'],
     ['MUSIC', 'Gloria Groove / Aesthetic Perfection etc...'],
     ['CHARACTER', 'シナモロール / くま🐻 etc…']
@@ -345,7 +345,18 @@ function buildMenus() {
   $('#pc-menu').innerHTML = html;
   $('#ph-menu').innerHTML = html;
   document.querySelectorAll('.menu-item').forEach((a) => {
-    a.addEventListener('click', () => { openedFromMenu = true; });
+    a.addEventListener('click', (e) => {
+      if (current.id) {
+        // 中身を開いたまま別のメニューを選んだときは、履歴を積まずに入れ替える
+        // （×や「戻る」がいつでも1回でメニューに戻るように）
+        e.preventDefault();
+        if (a.dataset.id === current.id) return;
+        history.replaceState(null, '', '#' + a.dataset.id);
+        route();
+      } else {
+        openedFromMenu = true;
+      }
+    });
   });
 }
 function markMenu(id) {

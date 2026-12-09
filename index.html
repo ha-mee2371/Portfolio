@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>portfolio-cozy-diner🥤🍔</title>
+  <title>PORTFOLIO COZY DINER🥤🍔</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Special+Elite&display=swap" rel="stylesheet">
@@ -11,139 +11,103 @@
 </head>
 <body>
 
-<div class="checker-wrap">
-  <div class="checker" id="checker-top"></div>
-</div>
+<!-- ===================== PC版 ===================== -->
+<div id="pc" class="pc">
+  <div id="pc-stage" class="pc-stage">
+    <div id="pc-scene" class="scene" aria-hidden="true"></div>
 
-  <div class="inner">
-    <div class="hero">
-      <div class="hero-tag">WELCOME TO MY LIFE LOG</div>
-      <div class="hero-top-row">
-        <div class="hero-title">PORTFOLIO<br><span class="red">COZY DINER</span></div>
-        <img class="open-badge-img" src="images/open-badge.png" alt="OPEN 24 HOURS">
-      </div>
-      <div class="hero-bottom">
-        <div class="hero-sub">老人ホームに入った時に、人生を一気見できる場所が欲しいと思ってこのサイトを作成しました。今後は"走馬灯は自分で作るタイプ"を名乗っていきます。ゆるゆる気ままに更新中。思い出したときに覗きに来てね♡</div>
-        <div class="hero-note">※当サイトは個人のポートフォリオサイトです。実在の飲食店等とは一切関係ありません。</div>
-      </div>
+    <div id="pc-sign" class="sign sign--pc">
+      <h1 class="sign-title">
+        <span class="sign-portfolio">PORTFOLIO</span>
+        <span class="sign-board"><span class="neon flicker">COZY DINER</span></span>
+      </h1>
+      <span class="sign-rail"></span>
+      <span class="sign-legs"><span></span><span></span></span>
     </div>
 
-    <!-- MENU -->
-    <div class="section-wrap">
-      <div class="section-label">— MENU —</div>
+    <span id="pc-open" class="neon-open neon-open--pc" aria-hidden="true">OPEN</span>
+    <a id="pc-plate" class="plate-link" href="https://github.com/ha-mee2371/Portfolio" target="_blank" rel="noopener" aria-label="GitHubを開く"></a>
 
-      <div class="accordion-card">
-        <div class="accordion-header" onclick="toggleAccordion(this)">
-          <div class="accordion-title-row">
-            <div class="menu-title">ABOUT</div>
-            <div class="menu-sub">自己紹介</div>
-          </div>
-          <div class="accordion-arrow"> <span class="arrow-icon">▼</span></div>
-        </div>
-        <div class="accordion-body" style="font-family: sans-serif; font-size: 13px; color: #1a1a1a;">
-          <span style="font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; display: block; margin-bottom: 6px; border-bottom: 1px dashed #d9d2c5; padding-bottom: 2px;">
-            🚦 PROFILE
-          </span>
-          <ul style="margin: 0 0 16px; padding-left: 20px; list-style-type: '🍔 ';">
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">NAME:</span> ha-mee2371</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">AGE:</span> 20+</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">MBTI:</span> INFJ-T</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">LOCATION:</span> Japan</li>
-          </ul>
-          <span style="font-family: 'Bebas Neue', sans-serif; font-size: 18px; letter-spacing: 1px; display: block; margin-bottom: 6px; border-bottom: 1px dashed #d9d2c5; padding-bottom: 2px;">
-            🚦 FAVORITES
-          </span>
-          <ul style="margin: 0; padding-left: 20px; list-style-type: '🥤';">
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">STUDY:</span> 資格勉強</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">LIKE:</span> 一眼レフ（航空自衛隊の訓練飛行や航空祭などを撮影） / USJ / お茶 / 読書</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">Music:</span> Gloria Groove / Aesthetic Perfection etc...</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">GAME:</span> Gogh / American Truck Simulator / どうぶつの森シリーズ</li>
-            <li style="margin-bottom: 6px;"><span style="font-family: 'Bebas Neue', sans-serif; font-size: 16px; letter-spacing: 0.5px; font-weight: normal;">CHARACTER:</span> シナモロール / くま🐻 etc…</li>
-          </ul>
-        </div>
+    <nav class="menu-card menu-card--pc" aria-label="メニュー">
+      <div class="menu-head">
+        <p class="menu-welcome">WELCOME TO MY LIFE LOG</p>
+        <p class="menu-title">— MENU —</p>
       </div>
+      <ul id="pc-menu" class="menu-list"></ul>
+    </nav>
+  </div>
 
-      <div class="menu-grid-2">
-        <a href="works.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-          <div class="menu-title">WORKS</div>
-          <div class="menu-sub">勉強の成果物など</div>
-        </a>
-
-        <a href="study.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-          <div class="menu-title">STUDY NOTES</div>
-          <div class="menu-sub">勉強内容の備忘録など</div>
-        </a>
+  <section id="panel" class="panel" hidden>
+    <div class="panel-head">
+      <div class="panel-titles">
+        <h2 id="panel-title" class="screen-title"></h2>
+        <p id="panel-desc" class="screen-desc"></p>
       </div>
-
-      <div class="menu-grid-2">
-        <a href="library.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-          <div class="menu-title">LIBRARY</div>
-          <div class="menu-sub">お気に入りの読了本</div>
-        </a>
-
-        <a href="tea.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-          <div class="menu-title">TEA LOG</div>
-          <div class="menu-sub">茶葉の購入履歴</div>
-        </a>
+      <div class="panel-buttons">
+        <button type="button" class="btn-slideshow" data-slideshow hidden>
+          <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z" fill="currentColor"></path></svg>SLIDESHOW
+        </button>
+        <button type="button" class="btn-close" data-close aria-label="閉じる">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3 L13 13 M13 3 L3 13" fill="none" stroke="currentColor" stroke-width="2.5"></path></svg>
+        </button>
       </div>
-
-      <div class="menu-bottom-row">
-        <div class="drive-in-img-wrap">
-          <img class="drive-in-img" src="images/drive-in.gif" alt="DRIVE IN">
-        </div>
-        
-        <div class="menu-side-stack">
-          <div style="background: transparent; border: none; box-shadow: none; padding: 0; margin-bottom: 12px;">
-            <img src="images/hot-fresh.png" alt="Top Image" style="display: block; width: 100%; height: auto;">
-          </div>
-
-          <a href="hamidori.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-            <div class="menu-title">Hami-Dori</div>
-            <div class="menu-sub">はみ撮りdeath！</div>
-          </a>
-
-          <a href="travel.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-            <div class="menu-title">TRAVEL MAP</div>
-            <div class="menu-sub">私の聖地</div>
-          </a>
-        </div>
-      </div>
-
-      <div class="menu-grid-2">
-        <a href="snap.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-            <div class="menu-title">SNAP</div>
-            <div class="menu-sub">日常の切り取り</div>
-          </a>
-
-        <a href="JSDF.html" class="menu-card" style="text-decoration: none; color: inherit; display: flex;">
-          <div class="menu-title">JSDF SNAP</div>
-          <div class="menu-sub">自衛隊イベントで撮った写真フォルダ</div>
-        </a>
-      </div>
-
     </div>
-  </div>
-
-  <div class="footer-diner">
-    <a href="https://github.com/ha-mee2371/Portfolio" target="_blank" rel="noopener" class="diner-link">
-      <img class="diner-img" src="images/diner.gif" alt="PORTFOLIO COZY DINER - WRITTEN BY ha-mee2371">
-    </a>
-  </div>
-
-  <div class="footer-checker-wrap">
-    <div class="footer-checker checker" id="checker-bot"></div>
-  </div>
-
+    <div class="checker-strip" aria-hidden="true"></div>
+    <div id="panel-body" class="panel-body"></div>
+  </section>
 </div>
+
+<!-- ===================== スマホ版 ===================== -->
+<div id="ph" class="ph">
+  <div id="ph-home">
+    <header class="ph-header">
+      <div id="ph-stage" class="ph-stage">
+        <div id="ph-scene" class="scene" aria-hidden="true"></div>
+        <div id="ph-sign" class="sign sign--ph">
+          <p class="sign-title" role="heading" aria-level="1">
+            <span class="sign-portfolio">PORTFOLIO</span>
+            <span class="sign-board"><span class="neon flicker">COZY DINER</span></span>
+          </p>
+          <span class="sign-rail"></span>
+          <span class="sign-legs"><span></span><span></span></span>
+        </div>
+        <span id="ph-open" class="neon-open neon-open--ph" aria-hidden="true">OPEN</span>
+        <a id="ph-plate" class="plate-link" href="https://github.com/ha-mee2371/Portfolio" target="_blank" rel="noopener" aria-label="GitHubを開く"></a>
+      </div>
+    </header>
+
+    <nav class="menu-card menu-card--ph" aria-label="メニュー">
+      <div class="menu-head">
+        <p class="menu-welcome">WELCOME TO MY LIFE LOG</p>
+        <p class="menu-title">— MENU —</p>
+      </div>
+      <ul id="ph-menu" class="menu-list"></ul>
+    </nav>
+    <div class="ph-foot" aria-hidden="true"></div>
+  </div>
+
+  <section id="ph-screen" class="ph-screen" hidden>
+    <div class="ph-bar">
+      <button type="button" class="ph-back" data-close>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 L5 8 L10 13" fill="none" stroke="currentColor" stroke-width="2"></path></svg>MENU
+      </button>
+      <span class="ph-bar-title">PORTFOLIO <em>COZY DINER</em></span>
+    </div>
+    <div class="checker-strip" aria-hidden="true"></div>
+    <div class="screen-head">
+      <h2 id="ph-title" class="screen-title"></h2>
+      <p id="ph-desc" class="screen-desc"></p>
+      <button type="button" class="btn-slideshow" data-slideshow hidden>
+        <svg width="12" height="14" viewBox="0 0 12 14" aria-hidden="true"><path d="M1 1 L11 7 L1 13 Z" fill="currentColor"></path></svg>SLIDESHOW
+      </button>
+    </div>
+    <div id="ph-body" class="screen-body"></div>
+  </section>
+</div>
+
+<!-- 拡大表示・スライドショー -->
+<div id="overlay" class="overlay" hidden></div>
 
 <script src="script.js"></script>
-<script>
-  function toggleAccordion(header) {
-    const body = header.nextElementSibling;
-    const arrow = header.querySelector('.accordion-arrow');
-    body.classList.toggle('open');
-    arrow.classList.toggle('open');
-  }
-</script>
 </body>
 </html>

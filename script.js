@@ -12,14 +12,14 @@
 /* ---------- メニュー（並び順もこのまま） ---------- */
 const SECTIONS = [
   { id: 'about', label: 'ABOUT', sub: '自己紹介', desc: '' },
-  { id: 'works', label: 'WORKS', sub: '勉強の成果物など', desc: '成果物です。学んだ基礎知識のアウトプットする目的で、たまに制作しています。' },
-  { id: 'study', label: 'STUDY NOTES', sub: '勉強内容の備忘録', desc: 'お勉強用デジタルノートです。基本的に紙で勉強するタイプなので、網羅はしていません。検索でここに辿り着いた方はご注意ください。' },
-  { id: 'library', label: 'LIBRARY', sub: 'お気に入りの読了本', desc: '読了したうち、お気に入りの本。表紙を選ぶとAmazonへ飛びます。' },
-  { id: 'tea', label: 'TEA LOG', sub: '茶葉の購入履歴', desc: '茶葉の購入備忘録。主に紅茶。香りの良いお茶が好み。' },
-  { id: 'hami', label: 'Hami-Dori', sub: 'はみ撮りdeath！', desc: 'USJで買ったハミクマ4,400円号との思い出集です。いわゆる ぬい撮り 推し活 と呼ばれるものです。たまに違う子も出てきます。', photo: true },
-  { id: 'snap', label: 'SNAP', sub: '日常の切り取り', desc: '思い出集です。', photo: true },
-  { id: 'jsdf', label: 'JSDF SNAP', sub: '自衛隊イベントの写真', desc: 'フレンドシップデーや航空祭など、自衛隊のイベントで撮った写真です。たまに違うのもあります。', photo: true },
-  { id: 'travel', label: 'TRAVEL MAP', sub: '私の聖地', desc: '旅の記録です。基本写真とともに記録していきますが、個人情報を含む写真しかない等の理由で、NO IMAGEとなっている場合があります。' }
+  { id: 'works', label: 'WORKS', sub: '勉強の成果物など', desc: '学んだ基礎知識をアウトプットするために、たまに成果物を制作しています。' },
+  { id: 'study', label: 'STUDY NOTES', sub: '勉強内容の備忘録', desc: 'お勉強用デジタルノートです。基本アナログで勉強するマンなので、ここに載せているのは一部だけです。検索でたどり着いた方はご注意ください。' },
+  { id: 'library', label: 'LIBRARY', sub: 'お気に入りの読了本', desc: 'Amazonに飛べます。' },
+  { id: 'tea', label: 'TEA LOG', sub: '茶葉購入の備忘録', desc: '主に紅茶。香りの良いお茶が好み。' },
+  { id: 'hami', label: 'Hami-Dori', sub: 'はみ撮りdeath！', desc: 'USJで買ったハミクマ4,400円号との思い出集です。いわゆる「ぬい撮り」「推し活」と呼ばれるものです。たまに違う子も出てきます。', photo: true },
+  { id: 'snap', label: 'SNAP', sub: '日常の切り取り', desc: '私の映えは、誰かの非映え。', photo: true },
+  { id: 'jsdf', label: 'JSDF SNAP', sub: '生きる金属', desc: 'フレンドシップデーや航空祭など、自衛隊のイベントで撮った写真です。たまに違うのもあります。', photo: true },
+  { id: 'travel', label: 'TRAVEL MAP', sub: '私の聖地', desc: '基本的に写真付きで残していますが、個人情報が写り込んだ写真しかない場合などは、NO IMAGEにしています。' }
 ];
 
 /* ---------- データの読み込み先（今までと同じリポジトリ） ---------- */
@@ -311,10 +311,12 @@ function layoutPC() {
   layoutState.pcS = s;
   const panel = $('#panel');
   const pw = Math.min(W - 490, 1200);
-  panel.style.left = (430 * s) + 'px';
-  panel.style.top = (96 * s) + 'px';
-  panel.style.width = (pw * s) + 'px';
-  panel.style.height = (666 * s) + 'px';
+  // 中身も画面の大きさに合わせて拡大・縮小する（4Kなどの大きい画面で中身だけ小さくならないように）
+  panel.style.zoom = s;
+  panel.style.left = '430px';
+  panel.style.top = '96px';
+  panel.style.width = pw + 'px';
+  panel.style.height = '666px';
 }
 
 let phW = 0;
@@ -400,7 +402,8 @@ function route() {
   document.title = sec.label + ' - PORTFOLIO COZY DINER🥤🍔';
   const pre = phone ? 'ph' : 'panel';
   $(`#${pre}-title`).textContent = sec.label;
-  $(`#${pre}-desc`).textContent = sec.desc;
+  // 説明文は「。」ごとのまとまりで改行されるようにする
+  $(`#${pre}-desc`).innerHTML = sec.desc.split(/(?<=。)/).map((t) => `<span class="desc-part">${esc(t)}</span>`).join('');
   const root = phone ? $('#ph-screen') : $('#panel');
   root.querySelectorAll('[data-slideshow]').forEach((b) => { b.hidden = !sec.photo; });
   const body = $(`#${pre}-body`);

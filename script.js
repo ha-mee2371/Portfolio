@@ -47,6 +47,13 @@ const WORKS = [
     playable: true
   },
   {
+    title: 'HTMLで記事を書きたいっ！',
+    desc: '文章に <h2> や <p> などのタグを付けて、HTMLにするサイト。',
+    tags: ['HTML5', 'CSS3', 'JavaScript (Vanilla)', 'GitHub', 'Visual Studio Code'],
+    url: 'https://ha-mee2371.github.io/HTML-Writer/',
+    playable: true
+  },
+  {
     title: '【PWA】自己管理アプリ',
     desc: '自分専用のPWAを制作した日記です。',
     tags: ['HTML5', 'CSS3', 'JavaScript (Vanilla)', 'PWA', 'Gemini API', 'Vercel', 'GitHub', 'Visual Studio Code'],
